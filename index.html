@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com;
+                 img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Work calendar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-view="loading">
+  <div id="toolbar" class="screen-only">
+    <button type="button" id="print">Print</button>
+    <button type="button" id="reload">Reload data</button>
+    <button type="button" id="forget">Forget token</button>
+    <span id="loaded"></span>
+  </div>
+
+  <p id="message" class="screen-only" role="alert" hidden></p>
+
+  <form id="token-card" class="screen-only">
+    <h2>GitHub access token</h2>
+    <p>
+      The calendar data lives in the private repo <code id="token-repo"></code>.
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">
+        Create a fine-grained token</a>
+      with:
+    </p>
+    <ul>
+      <li>Repository access: <strong>only</strong> the data repo</li>
+      <li>Permissions: <strong>Contents: Read-only</strong></li>
+      <li>An expiry date, for example 1 year</li>
+    </ul>
+    <p>It's stored only in this browser.</p>
+    <p id="token-error" role="alert"></p>
+    <input type="password" id="token-input" autocomplete="off" placeholder="github_pat_…" required>
+    <button type="submit">Save</button>
+  </form>
+
+  <main id="calendar" hidden>
+    <header>
+      <h1 id="title"></h1>
+      <span id="status"></span>
+    </header>
+    <div id="grid"></div>
+    <div id="legend"></div>
+  </main>
+
+  <section id="problems" class="screen-only" hidden>
+    <h2>Data problems</h2>
+    <table><tbody id="problem-rows"></tbody></table>
+  </section>
+</body>
+</html>
