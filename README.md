@@ -111,5 +111,5 @@ browsers block `fetch` from `file://`. Opening `index.html` directly from disk w
 
 ## Printing
 
-Use **Print**. The page is set to landscape and fits one sheet (Letter or A4, following the browser's paper setting).
+Use **Print**. Printing is always light, even when the toolbar's theme selector is on Dark. The page is set to landscape and fits one sheet (Letter or A4, following the browser's paper setting).
 Enable "Background graphics" if your browser doesn't print the colors.

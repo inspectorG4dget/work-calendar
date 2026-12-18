@@ -24,6 +24,7 @@ const CATEGORIES = {
 };
 
 const TOKEN_KEY = "holidayCalendar.token";
+const THEME_KEY = "holidayCalendar.theme";  // "light" (default) or "dark"; screen only, printing is always light
 const PATTERN_FILE = "pattern.csv";
 const EXCEPTIONS_FILE = "exceptions.csv";
 const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];  // index = Date.getDay()
@@ -35,6 +36,8 @@ const SETTINGS = Object.fromEntries(Object.entries(CONFIG).map(([key, value]) =>
 const LOCAL = params.has("local") ? params.get("local").replace(/\/?$/, "/") : null;  // dev mode: same-origin folder, no token
 
 const $ = id => document.getElementById(id);
+
+document.documentElement.dataset.theme = localStorage.getItem(THEME_KEY) ?? "light";  // before first render, to avoid a flash
 
 
 /** Format a Date as a YYYY-MM-DD string in local time (used as map keys and for ordering). */
@@ -377,6 +380,11 @@ async function refresh() {
 /** Wire up the buttons and token form, then load. */
 function init() {
   $("token-repo").textContent = `${SETTINGS.owner}/${SETTINGS.repo}`;
+  $("theme").value = document.documentElement.dataset.theme;
+  $("theme").addEventListener("change", event => {
+    document.documentElement.dataset.theme = event.target.value;
+    localStorage.setItem(THEME_KEY, event.target.value);
+  });
   $("print").addEventListener("click", () => window.print());
   $("reload").addEventListener("click", refresh);
   $("forget").addEventListener("click", () => {
